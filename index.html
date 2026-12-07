@@ -400,6 +400,29 @@ html:has(.live-fab) .f-toast{bottom:96px}
 .nt-srcbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.nt-srcbtns button{margin:0!important}.nt-srcbtns button:last-of-type{grid-column:1/-1}
 .nt-tphead{display:inline-block;margin:4px 0 2px!important;font-weight:700}
 @media (max-width:520px){.topic-row{flex-direction:column;gap:4px}.topic-src{align-self:flex-end}}
+
+/* v74 Clean practice view */
+.cq-sw{display:block;margin:-6px 0 6px auto!important;width:max-content!important;padding:6px 12px!important;font-size:12.5px!important;border-radius:20px!important;background:transparent!important;border:1px solid var(--line)!important;color:var(--mut)!important;box-shadow:none!important}
+html.cleanq body::before{background:var(--bg)!important}html.cleanq body{background:var(--bg)!important}
+html.cleanq main *{box-shadow:none!important;text-shadow:none!important}
+html.cleanq main :is(div,section,button,img,span,p,label,details,canvas:not(.pad canvas)){border-color:transparent!important;outline:none!important}
+html.cleanq main :is(div,section,button,img,span,p,details){border-width:0!important;background-image:none!important}
+html.cleanq main :is(b,strong,h1,h2,h3,button,.fc-name){font-weight:500!important}
+html.cleanq main h2{font-size:20px}html.cleanq main h2+*{margin-top:4px}
+html.cleanq main button{background:color-mix(in srgb,var(--ink) 5%,transparent)!important;color:var(--ink)!important;border-radius:12px!important}
+html.cleanq main button.p{background:color-mix(in srgb,var(--acc) 14%,transparent)!important;color:var(--acc)!important}
+html.cleanq main :is(.f-card,.f-fb,.f-ans,.f-hint,.fc-box,.f-conf,.c,.card,.f-sol,.f-ai,.f-mine,.slide,.f-try,.f-tut){background:transparent!important;padding-left:0!important;padding-right:0!important}
+html.cleanq main :is(.f-abcd,.abcd) button{background:color-mix(in srgb,var(--ink) 4%,transparent)!important;min-height:52px}
+html.cleanq main :is(.f-abcd,.abcd) button *{background:none!important;color:inherit!important;font-weight:500!important;border:0!important}
+html.cleanq main :is(.f-abcd,.abcd) button:is(.ok,.right,.good){background:color-mix(in srgb,#2f9e6f 16%,transparent)!important;color:#1f7a52!important}
+html.cleanq main :is(.f-abcd,.abcd) button:is(.no,.wrong,.bad){background:color-mix(in srgb,#d64545 13%,transparent)!important;color:#b23a3a!important}
+html.cleanq main img{border-radius:6px!important;padding:0!important;background:transparent!important}
+html.cleanq main .f-k,html.cleanq main .fc-k{color:var(--mut)!important;letter-spacing:.04em}
+html.cleanq main .fc-eq{border-left:0!important;background:color-mix(in srgb,var(--ink) 3%,transparent)!important;border-radius:8px}
+html.cleanq main .f-ans::before{content:"Pick your answer"!important;left:0!important;color:var(--mut)!important;font-weight:500!important}
+html.cleanq main .pbar,html.cleanq main .f-prog{opacity:.5}
+html.cleanq .f-cf.k,html.cleanq .f-cf.u,html.cleanq .f-cf.l{background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
+html.cleanq[data-theme=dark] main :is(.f-abcd,.abcd) button:is(.ok,.right,.good){color:#7fd8a8!important}html.cleanq[data-theme=dark] main :is(.f-abcd,.abcd) button:is(.no,.wrong,.bad){color:#f19a9a!important}
 </style></head><body><main id="m"></main>
 <script>
 window.applyPalC=function(){try{const c=JSON.parse(localStorage.getItem("palc")||"null");let st=document.getElementById("palc-style");if(!c){if(st)st.remove();return}
