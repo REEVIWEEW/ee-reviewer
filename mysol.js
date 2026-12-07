@@ -104,6 +104,7 @@ window.penPad=function(k,back,host,opt){
  const runAct=k=>{(ACT[k]||ACT.none)[1]();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
  window.__padOn=true;try{Native.padOn&&Native.padOn(true)}catch(e){}
  window.onPenKey=(code)=>{if(!document.body.contains(wrap)){window.__padOn=false;try{Native.padOn&&Native.padOn(false)}catch(e){}return}
+  try{window.__penLog&&typeof code==="number"&&window.__penLog("pen signal "+code)}catch(_){}if(!window.__penLearn){const n=Date.now();if(n-(window.__lastPenT||0)<400)return;window.__lastPenT=n}
   if(window.__penLearn){const which=window.__penLearn;window.__penLearn=null;try{Native.penLearn&&Native.penLearn(false)}catch(e){}SS("pk_"+which,String(code));fToast("✅ Learned: "+(which==="dbl"?"double-tap":"squeeze")+" (signal "+code+")");penSetup();return}
   const dbl=LS("pk_dbl",""),sq=LS("pk_sq","");if(String(code)===sq)runAct(LS("pa_sq","eraser"));else if(String(code)===dbl)runAct(LS("pa_dbl","eraser"));else runAct("eraser")};
  let lastKey=0;const kh=e=>{if(!document.body.contains(wrap)){window.removeEventListener("keydown",kh,true);window.removeEventListener("keyup",ku,true);return}const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
@@ -112,7 +113,7 @@ window.penPad=function(k,back,host,opt){
  window.addEventListener("keydown",kh,true);window.addEventListener("keyup",ku,true);
  document.querySelectorAll(".pen-ind").forEach(x=>x.remove());const ind=document.createElement("button");ind.className="pen-ind";ind.onclick=()=>toolEraser();document.documentElement.appendChild(ind);
  function penSetup(){document.querySelectorAll(".tm-ov").forEach(x=>x.remove());const ov=document.createElement("div");ov.className="tm-ov";ov.onclick=e=>{if(e.target===ov)ov.remove()};const bx=el("div",null,"tm-box",ov);document.body.appendChild(ov);
-  const hd=el("div",null,"f-row",bx);el("b","🖊 Pen buttons and gestures",null,hd).style.fontSize="18px";btn("✕",()=>ov.remove(),"f-ic",hd);
+  const hd=el("div",null,"f-row",bx);el("b","🖊 Pen buttons and gestures",null,hd).style.fontSize="18px";btn("✕",()=>ov.remove(),"f-ic",hd);{const lv=el("p","Last pen signal: "+(window.__lastPenSig||"none yet. Pinch or double-tap your pen now to test."),"m",bx);lv.id="pen-sig-live";lv.style.cssText="background:var(--soft);padding:8px 10px;border-radius:10px;font-weight:600"}
   el("p","For pens with double-tap or squeeze (like Xiaomi Focus Pen / Pen Pro). First teach the app your pen's signal, then pick what it does.","m",bx);
   [["dbl","Double-tap","eraser"],["sq","Squeeze (pinch)","eraser"]].forEach(([k,n,def])=>{const c=el("div",null,"f-card",bx);el("b",n,null,c).style.display="block";const kc=LS("pk_"+k,"");el("p",kc?"✅ Learned (signal "+kc+")":"Not learned yet.","m",c);
    btn("🎓 Learn: tap here, then "+n.toLowerCase()+" your pen",()=>{window.__penLearn=k;try{Native.penLearn&&Native.penLearn(true)}catch(e){}fToast("Now "+n.toLowerCase()+" your pen…");setTimeout(()=>{if(window.__penLearn===k){window.__penLearn=null;try{Native.penLearn&&Native.penLearn(false)}catch(e){}fToast("No signal came from the pen. See the note below.")}},8000)},"",c);
