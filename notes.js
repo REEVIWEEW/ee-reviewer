@@ -23,6 +23,10 @@ async function shrink(file,max,q){try{const bm=await createImageBitmap(file);con
  return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",q))}catch(e){return file}}
 async function thumbOf(blob){const b=await shrink(blob,260,.7);return await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r("");fr.readAsDataURL(b)})}
 
+/* save one picked file; returns its record for the note */
+async function storeFile(file){if(/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||"")){const pages=(await openPdf(file)).numPages;const f={id:uid(),kind:"pdf",name:file.name||"document.pdf",size:file.size,pages};await fPut({id:f.id,blob:file,type:"application/pdf",name:f.name});return f}
+ const b=await shrink(file,1800,.85);const f={id:uid(),kind:"img",name:file.name||"photo.jpg",size:b.size};await fPut({id:f.id,blob:b,type:b.type||"image/jpeg",name:f.name});f._url=URL.createObjectURL(b);return f}
+async function makeThumb(files){try{const fi=files.find(f=>f.kind==="img");if(fi){const F=await fGet(fi.id);return await thumbOf(F.blob)}const fp=files.find(f=>f.kind==="pdf");if(fp)return await pdfThumb(fp.id)}catch(e){}return""}
 /* pdf.js loads only when a PDF is opened */
 let _pdf;
 function pdfLib(){return _pdf||(_pdf=new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const s=document.createElement("script");s.src="lib/pdfjs.js";s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdfworker.js";ok(pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{_pdf=null;no(new Error("The PDF viewer could not load."))};document.head.appendChild(s)}))}
@@ -55,23 +59,24 @@ async function notesHome(opt){opt=opt||{};const back=opt.back||window.__notesBac
  list.after(foot)}
 window.notesHome=notesHome;
 
-function noteCard(n,par){const c=el("button",null,"nt-card",par);c.onclick=()=>noteView(n.id);
+function noteCard(n,par,back){const c=el("button",null,"nt-card",par);c.onclick=()=>noteView(n.id,back);
  const th=el("div",null,"nt-th",c);if(n.thumb){const i=el("img",null,null,th);i.src=n.thumb;i.alt=""}else th.textContent=(n.files||[]).some(f=>f.kind==="pdf")?"📄":"📝";
  const t=el("div",null,"nt-tx",c);el("b",(n.pin?"📌 ":"")+(n.title||"Untitled note"),null,t);
  const im=(n.files||[]).filter(f=>f.kind==="img").length,pd=(n.files||[]).filter(f=>f.kind==="pdf");
- el("span",[n.text?n.text.replace(/\s+/g," ").slice(0,90):"",im?"📷 "+im:"",pd.length?"📄 "+pd.map(f=>f.name+(f.pages?" ("+f.pages+" p)":"")).join(", "):""].filter(Boolean).join(" · "),"m",t)}
+ el("span",[n.tpName?"📌 "+n.tpName:"",n.text?n.text.replace(/\s+/g," ").slice(0,90):"",im?"📷 "+im:"",pd.length?"📄 "+pd.map(f=>f.name+(f.pages?" ("+f.pages+" p)":"")).join(", "):""].filter(Boolean).join(" · "),"m",t)}
 
 /* ---------------- editor ---------------- */
 const TEMPLATE="Concept:\nFormula:\nWhen to use it:\nSteps:\n1. \n2. \n3. \nCalculator (Canon F-789SGA):\nWatch out:\nExample:\n";
 async function noteEdit(id,pre){pre=pre||{};let n=id?await nGet(id):null;const isNew=!n;
- n=n||{id:uid(),title:"",sub:pre.sub||"gen",ch:pre.ch!=null?pre.ch:-1,text:"",files:[],created:Date.now(),updated:Date.now(),bm:{},last:{}};
+ n=n||{id:uid(),title:"",sub:pre.sub||"gen",ch:pre.ch!=null?pre.ch:-1,tp:pre.tp,tpName:pre.tpName,text:"",files:[],created:Date.now(),updated:Date.now(),bm:{},last:{}};
  const added=[],removed=[];const files=(n.files||[]).slice();
- page(isNew?"➕ New note":"✏️ Edit note",()=>isNew?notesHome():noteView(n.id));
+ page(isNew?"➕ New note":"✏️ Edit note",()=>isNew?(pre.back?pre.back():notesHome()):noteView(n.id,pre.back));
  const ti=el("input");ti.placeholder="Title (e.g. My shortcut for related rates)";ti.value=n.title;ti.className="nt-in";
  const row=el("div",null,"two");const ss=el("select",null,"nt-in",row);SUBS.forEach(([k,t])=>{const o=el("option",t,null,ss);o.value=k});ss.value=n.sub;
  const cs=el("select",null,"nt-in",row);
  const fillCh=async()=>{cs.textContent="";el("option","Whole subject (no chapter)",null,cs).value="-1";if(ss.value!=="gen"&&window.bookNames){const N=await bookNames(ss.value);(N||[]).forEach((c,i)=>{const o=el("option",c.name,null,cs);o.value=String(i)})}cs.value=String(ss.value===n.sub?n.ch:-1);if(cs.value==="")cs.value="-1"};
  ss.onchange=fillCh;await fillCh();
+ if(n.tpName){const tr=el("div",null,"f-bar nt-tpbar");const tg=el("span","📌 Index topic: "+n.tpName,"f-chip",tr);btn("✕",()=>{n.tp=undefined;n.tpName="";tr.remove()},"f-ic",tr)}
  const tl=el("div",null,"nt-tl");el("b","My notes / how I solve it",null,tl);btn("📋 Use the how-to template",()=>{if(!ta.value.trim())ta.value=TEMPLATE;else ta.value+="\n"+TEMPLATE;ta.focus()},"nt-mini",tl);
  const ta=el("textarea",null,"nt-ta");ta.value=n.text;ta.placeholder="Write it your way: the idea, the formula, your steps, calculator keys, traps. Math in $...$ shows as a formula, e.g. $A=\\pi r^2$.";ta.rows=10;
  el("div","Pictures and PDFs","f-sec");const fl=el("div",null,"nt-files");
@@ -82,9 +87,8 @@ async function noteEdit(id,pre){pre=pre||{};let n=id?await nGet(id):null;const i
  paintFiles();
  const st=el("p","","m");
  const add=async(list,kind)=>{for(const file of list){st.textContent="Adding "+file.name+"…";try{
-   if(kind==="pdf"||/pdf/i.test(file.type)||/\.pdf$/i.test(file.name)){let pages=0;try{pages=(await openPdf(file)).numPages}catch(e){st.textContent="That file could not be read as a PDF: "+e.message;continue}
-    const f={id:uid(),kind:"pdf",name:file.name||"document.pdf",size:file.size,pages};await fPut({id:f.id,blob:file,type:"application/pdf",name:f.name});added.push(f.id);files.push(f);if(!ti.value)ti.value=f.name.replace(/\.pdf$/i,"")}
-   else{const b=await shrink(file,1800,.85);const f={id:uid(),kind:"img",name:file.name||"photo.jpg",size:b.size,_url:URL.createObjectURL(b)};await fPut({id:f.id,blob:b,type:b.type||"image/jpeg",name:f.name});added.push(f.id);files.push(f)}
+   let f;try{f=await storeFile(file)}catch(e){st.textContent=(/pdf/i.test(file.type)?"That file could not be read as a PDF: ":"Could not add "+file.name+": ")+(e.message||e);continue}
+   added.push(f.id);files.push(f);if(f.kind==="pdf"&&!ti.value)ti.value=f.name.replace(/\.pdf$/i,"")
   }catch(e){st.textContent="Could not save "+file.name+": "+(e.message||e)+" (storage may be full).";return}}st.textContent="";paintFiles()};
  const ab=el("div",null,"two");
  const pi=el("input",null,null,ab);pi.type="file";pi.accept="image/*";pi.multiple=true;pi.hidden=true;pi.onchange=()=>{add([...pi.files],"img");pi.value=""};
@@ -95,24 +99,24 @@ async function noteEdit(id,pre){pre=pre||{};let n=id?await nGet(id):null;const i
  btn("💾 Save",async()=>{if(!ti.value.trim()&&!ta.value.trim()&&!files.length){st.textContent="Add a title, some text, a photo or a PDF first.";return}
   n.title=ti.value.trim()||(files[0]?files[0].name:"My note");n.sub=ss.value;n.ch=+cs.value;n.text=ta.value;n.pin=pc.checked?1:0;n.updated=Date.now();
   n.files=files.map(({_url,...f})=>f);for(const id of removed){try{await fDel(id)}catch(e){}}
-  const fi=files.find(f=>f.kind==="img");n.thumb="";try{if(fi){const F=await fGet(fi.id);n.thumb=await thumbOf(F.blob)}else{const fp=files.find(f=>f.kind==="pdf");if(fp)n.thumb=await pdfThumb(fp.id)}}catch(e){}
-  try{await nPut(n);fToast("📒 Note saved");noteView(n.id)}catch(e){st.textContent="Could not save: "+e.message}},"p",sv);
- btn("Cancel",async()=>{for(const id of added){try{await fDel(id)}catch(e){}}isNew?notesHome():noteView(n.id)},"",sv);
+  n.thumb=await makeThumb(files);
+  try{await nPut(n);fToast("📒 Note saved");noteView(n.id,pre.back)}catch(e){st.textContent="Could not save: "+e.message}},"p",sv);
+ btn("Cancel",async()=>{for(const id of added){try{await fDel(id)}catch(e){}}isNew?(pre.back?pre.back():notesHome()):noteView(n.id,pre.back)},"",sv);
  if(pre.pdf)setTimeout(()=>pp.click(),200)}
 window.noteEdit=noteEdit;
 async function pdfThumb(fid){const F=await fGet(fid);const pdf=await openPdf(F.blob);const pg=await pdf.getPage(1);const v=pg.getViewport({scale:1});const vp=pg.getViewport({scale:260/Math.max(v.width,v.height)});const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;return c.toDataURL("image/jpeg",.7)}
 
 /* ---------------- view ---------------- */
-async function noteView(id){const n=await nGet(id);if(!n){notesHome();return}
- page("📒 "+(n.title||"Note"),()=>notesHome({sub:n.sub}));
+async function noteView(id,back){const n=await nGet(id);if(!n){back?back():notesHome();return}
+ page("📒 "+(n.title||"Note"),back||(()=>notesHome({sub:n.sub})));
  let chn="";if(n.ch>=0&&window.bookNames){const N=await bookNames(n.sub);chn=N&&N[n.ch]?" · "+N[n.ch].name:""}
- el("p",subName(n.sub)+chn+" · updated "+new Date(n.updated).toLocaleDateString(),"m");
- const tools=el("div",null,"two");btn("✏️ Edit",()=>noteEdit(n.id),"",tools);
+ el("p",subName(n.sub)+chn+(n.tpName?" · 📌 "+n.tpName:"")+" · updated "+new Date(n.updated).toLocaleDateString(),"m");
+ const tools=el("div",null,"two");btn("✏️ Edit",()=>noteEdit(n.id,{back}),"",tools);
  const db_=btn("🗑 Delete",async()=>{if(db_.dataset.sure!=="1"){db_.dataset.sure="1";db_.textContent="Tap again to delete";setTimeout(()=>{if(db_.isConnected){db_.dataset.sure="";db_.textContent="🗑 Delete"}},3000);return}
-  for(const f of n.files||[]){try{await fDel(f.id)}catch(e){}}await nDel(n.id);fToast("Note deleted");notesHome({sub:n.sub})},"",tools);
+  for(const f of n.files||[]){try{await fDel(f.id)}catch(e){}}await nDel(n.id);fToast("Note deleted");back?back():notesHome({sub:n.sub})},"",tools);
  if(n.text){const t=el("div",null,"f-card nt-text");richText(t,n.text)}
  const pdfs=(n.files||[]).filter(f=>f.kind==="pdf"),ims=(n.files||[]).filter(f=>f.kind==="img");
- pdfs.forEach(f=>{const b=btn("",()=>pdfView(n.id,f.id),"nt-pdfbtn");el("b","📄 "+f.name,null,b);el("span",(f.pages?f.pages+" pages · ":"")+kb(f.size||0)+(n.last&&n.last[f.id]?" · continue at page "+n.last[f.id]:""),"m",b)});
+ pdfs.forEach(f=>{const b=btn("",()=>pdfView(n.id,f.id,back),"nt-pdfbtn");el("b","📄 "+f.name,null,b);el("span",(f.pages?f.pages+" pages · ":"")+kb(f.size||0)+(n.last&&n.last[f.id]?" · continue at page "+n.last[f.id]:""),"m",b)});
  if(ims.length){const g=el("div",null,"nt-grid");for(const [i,f] of ims.entries()){const F=await fGet(f.id);if(!F)continue;const u=URL.createObjectURL(F.blob);const im=el("img",null,null,g);im.src=u;im.alt=f.name;im.onclick=()=>zoomer(ims,i)}}}
 window.noteView=noteView;
 
@@ -129,8 +133,8 @@ async function zoomer(ims,i){const ov=el("div",null,"nt-zoom",document.body);con
  show(i)}
 
 /* ---------------- PDF reader ---------------- */
-async function pdfView(nid,fid){const n=await nGet(nid);const meta=(n.files||[]).find(f=>f.id===fid);
- page("📄 "+(meta?meta.name:"PDF"),()=>noteView(nid));const st=el("p","Opening…","m");
+async function pdfView(nid,fid,back){const n=await nGet(nid);const meta=(n.files||[]).find(f=>f.id===fid);
+ page("📄 "+(meta?meta.name:"PDF"),()=>noteView(nid,back));const st=el("p","Opening…","m");
  let pdf;try{const F=await fGet(fid);pdf=await openPdf(F.blob)}catch(e){st.textContent="Could not open this PDF: "+(e.message||e);return}st.remove();
  const N=pdf.numPages;let p=Math.min(N,(n.last&&n.last[fid])||1),zoom=+(ls.get("pdfzoom")||1);
  const bar=el("div",null,"nt-pbar");const prev=btn("◀",()=>go(p-1),"",bar);const pi=el("input",null,null,bar);pi.type="number";pi.min=1;pi.max=N;pi.className="nt-pg";el("span","/ "+N,"m",bar);const next=btn("▶",()=>go(p+1),"",bar);
@@ -153,4 +157,23 @@ async function pdfView(nid,fid){const n=await nGet(nid);const meta=(n.files||[])
  const nav=el("div",null,"two");btn("◀ Previous page",()=>go(p-1),"",nav);btn("Next page ▶",()=>go(p+1),"p",nav);
  draw()}
 window.pdfView=pdfView;
+
+/* ---------------- My sources for one index topic ---------------- */
+window.notesTopicCount=async(sub,tp)=>{try{return(await nAll()).filter(n=>n.sub===sub&&n.tp===tp).length}catch(e){return 0}};
+async function topicSources(o){const self=()=>topicSources(o);page("📎 My sources",o.back);
+ el("p",subName(o.sub)+" · "+o.name,"f-chip nt-tphead");
+ el("p","Keep your own pictures and PDFs for this topic here: book pages, your notebook, a reviewer, worked solutions you trust.","m");
+ const ab=el("div",null,"nt-srcbtns");const st=el("p","","m");
+ const quick=async list=>{if(!list.length)return;const files=[];for(const file of list){st.textContent="Adding "+file.name+"…";try{files.push(await storeFile(file))}catch(e){st.textContent="Could not add "+file.name+": "+(e.message||e);if(!files.length)return}}
+  const pdf=files.find(f=>f.kind==="pdf");const n={id:uid(),title:pdf?pdf.name.replace(/\.pdf$/i,""):o.name+" · "+files.length+" picture"+(files.length>1?"s":""),sub:o.sub,ch:o.ch!=null?o.ch:-1,tp:o.tp,tpName:o.name,text:"",files:files.map(({_url,...f})=>f),created:Date.now(),updated:Date.now(),bm:{},last:{}};
+  n.thumb=await makeThumb(files);try{await nPut(n);fToast("📎 Added to "+o.name);self()}catch(e){st.textContent="Could not save: "+e.message}};
+ const pi=el("input",null,null,ab);pi.type="file";pi.accept="image/*";pi.multiple=true;pi.hidden=true;pi.onchange=()=>{quick([...pi.files]);pi.value=""};
+ const pp=el("input",null,null,ab);pp.type="file";pp.accept="application/pdf";pp.multiple=true;pp.hidden=true;pp.onchange=()=>{quick([...pp.files]);pp.value=""};
+ btn("📷 Add pictures",()=>pi.click(),"p",ab);btn("📄 Add a PDF",()=>pp.click(),"p",ab);btn("✍️ Write a note",()=>noteEdit(null,{sub:o.sub,ch:o.ch!=null?o.ch:-1,tp:o.tp,tpName:o.name,back:self}),"",ab);
+ const list=el("div",null,"nt-list");let L=[];try{L=(await nAll()).filter(n=>n.sub===o.sub&&n.tp===o.tp)}catch(e){el("p","Notes storage is not available here: "+e.message,"c",list);return}
+ L.sort((a,b)=>(b.pin|0)-(a.pin|0)||b.updated-a.updated);
+ if(!L.length)el("p","No sources yet for this topic. Add a picture or a PDF above.","m",list);
+ L.forEach(n=>noteCard(n,list,self));
+ btn("📒 All my notes",()=>notesHome({sub:o.sub,back:self}),"",m)}
+window.topicSources=topicSources;
 })();

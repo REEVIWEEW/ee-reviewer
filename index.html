@@ -392,6 +392,14 @@ html:has(.live-fab) .f-toast{bottom:96px}
 .pc-lrow input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #0005;box-shadow:0 1px 4px #0004}
 .pc-hrow .nt-in{font-family:var(--mono,monospace)}
 .pc-harm{display:flex;flex-wrap:wrap;gap:6px}.pc-harm button{margin:0!important;width:auto!important;padding:8px 11px!important;font-size:13px}
+
+/* v73 sources on index topics */
+.topic-row{display:flex;gap:8px;align-items:stretch}.topic-row .topic{flex:1;min-width:0;margin-bottom:0}
+.topic-src{flex:0 0 auto;margin:0!important;width:auto!important;padding:8px 12px!important;font-size:13px!important;white-space:nowrap;align-self:stretch}
+.menu .topic-row{margin:6px 0}
+.nt-srcbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.nt-srcbtns button{margin:0!important}.nt-srcbtns button:last-of-type{grid-column:1/-1}
+.nt-tphead{display:inline-block;margin:4px 0 2px!important;font-weight:700}
+@media (max-width:520px){.topic-row{flex-direction:column;gap:4px}.topic-src{align-self:flex-end}}
 </style></head><body><main id="m"></main>
 <script>
 window.applyPalC=function(){try{const c=JSON.parse(localStorage.getItem("palc")||"null");let st=document.getElementById("palc-style");if(!c){if(st)st.remove();return}
@@ -406,7 +414,7 @@ function save(){if(!idb)return;try{idb.transaction("k","readwrite").objectStore(
 function load(){return new Promise(r=>{if(!idb)return r();const q=idb.transaction("k").objectStore("k").get("data");q.onsuccess=()=>{S.data=q.result||{};r()};q.onerror=()=>r()})}
 function el(t,txt,cls,par){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;(par||m).appendChild(e);return e}
 const btn=(t,f,c,p)=>{const b=el("button",t,c,p);b.onclick=f;return b};
-const APPV=62;let FREE=true;try{if(localStorage.getItem("freeAll")==="1")FREE=true}catch(e){}let BACK=null;window.goBack=()=>{if(!BACK)return false;BACK();return true};
+const APPV=63;let FREE=true;try{if(localStorage.getItem("freeAll")==="1")FREE=true}catch(e){}let BACK=null;window.goBack=()=>{if(!BACK)return false;BACK();return true};
 let audio=null,sayId=0,seq=null;const wavs={};
 const sentences=t=>t.split(/(?<=[.!?])\s+|\n+/).filter(x=>x.trim());
 const finished=()=>window.onDone&&window.onDone();
@@ -479,7 +487,9 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
 const chap=async i=>{if(M9[i].full)return M9[i].full;const b=PFX+MN,d=await get(b+"/c"+i+".json");d.qs.forEach((q,j)=>q._k=b+"."+i+"."+j);return M9[i].full||(M9[i].full=d)};
 function topics(){return shs()[+MN].split(/^## /m).filter(x=>x.trim()).map(x=>{const l=x.trim().split("\n");return{name:l[0],items:l.slice(1).filter(y=>y.trim()).map(y=>y.replace(/^- /,""))}})}
 const HUES=[215,150,28,280,350,185,45,250,100,320,5];
-function sheet(){page("📌 "+LAB+" "+MN+" index cards",m9);m.className="menu";el("p","Pick one topic. Each card holds one idea.","m");btn("📴 Offline formula library · search all topics",()=>formulaLib(),"p");topics().forEach((t,i)=>{const b=btn("",()=>topicCards(i),"topic");b.style.setProperty("--h",HUES[i%HUES.length]);el("b",(i+1)+". "+t.name,null,b);el("span",t.items.length+" cards","m",b)})}
+function sheet(){page("📌 "+LAB+" "+MN+" index cards",m9);m.className="menu";el("p","Pick one topic. Each card holds one idea.","m");btn("📴 Offline formula library · search all topics",()=>formulaLib(),"p");if(window.topicSources)el("p","📎 Tap My sources on any topic to keep your own pictures and PDFs for it.","m");topics().forEach((t,i)=>{const row=el("div",null,"topic-row");const b=btn("",()=>topicCards(i),"topic",row);b.style.setProperty("--h",HUES[i%HUES.length]);el("b",(i+1)+". "+t.name,null,b);el("span",t.items.length+" cards","m",b);
+ if(window.topicSources){const sb=btn("📎 My sources",()=>openTopicSrc(i,sheet),"topic-src",row);window.notesTopicCount&&notesTopicCount(PFX+MN,i).then(k=>{if(k)sb.textContent="📎 My sources ("+k+")"})}})}
+function openTopicSrc(i,back){const t=topics()[i];let ch=-1;try{const c=topicChaps(t,i);if(c.length===1)ch=c[0]}catch(e){}topicSources({sub:PFX+MN,tp:i,name:t.name,ch,back})}
 function cardLines(t){const out=[[]];t.split(/(\$[^$]+\$)/).forEach((x,i)=>{if(i%2){let d=0,last=0;const q=x.slice(1,-1),got=[];for(let k=0;k<q.length;k++){const c=q[k];if("{([".includes(c))d++;else if("})]".includes(c))d--;else if(!d&&c===","&&(q.startsWith(",\\ ",k)||q.startsWith(",\\qquad",k))){got.push(q.slice(last,k));last=k+(q.startsWith(",\\ ",k)?3:7);k=last-1}}got.push(q.slice(last));got.forEach((g,n)=>{if(n)out.push([]);out[out.length-1].push({m:g.trim()})})}else x.split(/;\s+|\.\s+(?=[A-Z$"])|,\s+(?=$)|^,\s+/).forEach((y,n)=>{if(n)out.push([]);const v=y.replace(/^[\s,;.:]+|[\s,;]+$/g,"");if(v&&v!==".")out[out.length-1].push({t:v})})});return out.filter(l=>l.length)}
 const WSTOP=new Set("and the of for with from into test tests problems problem mixed basic basics review key terms objective questions how attack".split(" "));
 const stems=x=>(x.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!WSTOP.has(w)).map(w=>w.slice(0,4));
@@ -502,7 +512,7 @@ function bookView(L,k,back,title){const q=L[k];page("Problem #"+q.no+(q.lv?" · 
  window.__pgBack=()=>bookView(L,k,back,title);const pics=[q.img];if(q.sol)pics.push(q.sol);if(q.cg)pics.push(q.cg);tutor(pics,"First picture: the question."+(q.sol?" Second picture: the worked solution from the workbook.":"")+(q.cg?" Last picture: Coach G's original solution. Follow its method and numbers first, then explain it step by step in simple words.":""))}
 const splitOn=()=>{try{return innerWidth>=900&&localStorage.getItem("split")!=="0"}catch(e){return innerWidth>=900}};
 const splitBtn=(redo,par)=>{if(innerWidth<900)return;const on=splitOn();return btn(on?"⬜ Full screen":"↔ Split screen: problem left, explanation right",()=>{try{localStorage.setItem("split",on?"0":"1")}catch(e){}redo()},"",par)};
-function topicCards(i){const all=topics(),t=all[i];page(t.name,sheet);splitBtn(()=>topicCards(i));const SP=splitOn();let LP=null,RP=null;if(SP){const sw=el("div",null,"splitwrap");LP=el("div",null,"pl",sw);RP=el("div",null,"pr",sw);el("p","🎓 The problem and its solution open here. Pick Easy, Medium or Hard on any card.","m",LP)}const wrap=el("div",null,"deck",RP);wrap.style.setProperty("--h",HUES[i%HUES.length]);el("p",LAB+" "+MN+" · Topic "+(i+1)+" of "+all.length,"m",wrap);
+function topicCards(i){const all=topics(),t=all[i];page(t.name,sheet);splitBtn(()=>topicCards(i));const SP=splitOn();let LP=null,RP=null;if(SP){const sw=el("div",null,"splitwrap");LP=el("div",null,"pl",sw);RP=el("div",null,"pr",sw);el("p","🎓 The problem and its solution open here. Pick Easy, Medium or Hard on any card.","m",LP)}const wrap=el("div",null,"deck",RP);wrap.style.setProperty("--h",HUES[i%HUES.length]);el("p",LAB+" "+MN+" · Topic "+(i+1)+" of "+all.length,"m",wrap);if(window.topicSources){const sb=btn("📎 My sources for this topic: pictures and PDFs",()=>openTopicSrc(i,()=>topicCards(i)),"topic-src",wrap);sb.style.width="100%";window.notesTopicCount&&notesTopicCount(PFX+MN,i).then(k=>{if(k)sb.textContent="📎 My sources for this topic ("+k+")"})}
 let TQ=null;const six=async()=>TQ||(TQ=await topicQs(i)),isTerms=/key terms/i.test(t.name);
 const pick5=L=>{const g=v=>L.filter(q=>q.lv===v).sort(()=>Math.random()-.5);const o=[...g(1).slice(0,2),...g(2).slice(0,2),...g(3).slice(0,1)];const rest=L.filter(q=>!o.includes(q)).sort(()=>Math.random()-.5);return o.concat(rest).slice(0,5).sort((a,b)=>a.lv-b.lv)};
 btn("📝 Try 5 book questions on this topic (easy → hard)",async b=>{try{const L=await six();if(!L.length){alert("No book questions for this topic yet.");return}m9quiz(isTerms?L.sort(()=>Math.random()-.5).slice(0,5):pick5(L),0,0,()=>topicCards(i))}catch(e){alert("Could not load the questions. Try again.")}},"p",wrap);
