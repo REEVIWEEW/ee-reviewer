@@ -15,7 +15,7 @@ const frontOf=c=>{if(c.title)return c.title;const cl=c.body.replace(/\$[^$]+\$/g
 /* ---------- hub home ---------- */
 window.hubHome=function(){page("🎓 Study hub",()=>greet());m.classList.remove("sp2");el("p","Six study methods that use your own formulas, shapes and problems. Pick the subjects to include first.","m");
  pickSubjects(m);const sr=J("sr",{}),now=Date.now(),due=cards(SEL).filter(c=>sr[c.id]&&sr[c.id].d<=now).length,td=J("pomo_"+new Date().toDateString(),0);
-btn("🗂 My flashcards: photograph cards, review, ask the AI",()=>cardsHome(),"p");
+btn("🗂 My flashcards: photograph cards, review, ask the AI",()=>cardsHome(),"p");btn("📒 My notes: my own tutorials, photos and PDFs",()=>notesHome({back:hubHome}),"p");
  btn("🧠 1 · Active recall flashcards (spaced repetition)"+(due?" · "+due+" due":""),()=>recall(),"p");
  btn("✏️ 2 · Draw from memory: shapes and graphs",()=>shapes(),"p");
  btn("🧩 3 · Interleaving: mixed problems from all chosen subjects",()=>mixAll(),"p");

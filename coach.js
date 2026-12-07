@@ -16,6 +16,7 @@ const sec=(par,icon,title,cls)=>{const d=el("div",null,"fc-sec "+(cls||""),par);
 function rich(par,s){String(s).split("\n").forEach((line,li)=>{if(li)par.appendChild(document.createElement("br"));
  line.split(/(\$[^$]+\$|\*\*[^*]+\*\*)/).forEach(part=>{if(!part)return;if(part[0]==="$"&&part.length>2){const e=document.createElement("span");e.className="fc-m";const t=part.slice(1,-1);if(window.katex)katex.render(t,e,{throwOnError:false});else e.textContent=t;par.appendChild(e)}
   else if(part.startsWith("**")){el("b",part.slice(2,-2),null,par)}else par.appendChild(document.createTextNode(part))})})}
+window.fcRich=rich;
 const txt=(par,s)=>{const p=el("div",null,"fc-t",par);rich(p,s);return p};
 const disp=(par,s)=>{const d=el("div",null,"fc-eq",par);const m=/^\$([^$]+)\$$/.exec(String(s).trim());if(m&&window.katex)katex.render("\\displaystyle "+m[1],d,{throwOnError:false});else rich(d,s);return d};
 /* calculator steps: [KEY] tokens become key caps */

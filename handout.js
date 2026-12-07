@@ -35,7 +35,7 @@ async function hoLesson(b,c,back,at){hoCss();page("📖 Handout lesson",back);co
  const i=Math.max(0,Math.min(at||0,L.length-1)),it=L[i];msg.remove();HA[hk]=i;FS("ho_at",HA);
  {let H=FJ("rec_ho",[]).filter(x=>!(x.b===b&&x.c===c));H.unshift({b,c,at:i,n:L.length,t:Date.now(),name:N[c]||""});FS("rec_ho",H.slice(0,12))}
  if(resumed){const r=el("div",null,"f-bar");el("span","↪ Continued from step "+(i+1),"f-chip",r);btn("↺ Start from the beginning",()=>{HA[hk]=0;FS("ho_at",HA);hoLesson(b,c,back,0)},"",r)}
- el("p",(b[0]==="m"?"MATH ":"ESAS ")+b.slice(1)+" · "+(N[c]||""),"m");const dots=el("div",null,"ho-dots");L.forEach((x,k)=>el("i",null,(x.t==="s"?"s":"")+(k<=i?" on":""),dots));
+ {const nr=el("div",null,"f-bar");el("span",(b[0]==="m"?"MATH ":"ESAS ")+b.slice(1)+" · "+(N[c]||""),"m",nr);if(window.notesHome){const nb=btn("📒 My notes",()=>notesHome({sub:b,ch:c,back:()=>hoLesson(b,c,back,i)}),"nt-mini",nr);window.notesCount&&notesCount(b,c).then(k=>{if(k)nb.textContent="📒 My notes ("+k+")"})}}const dots=el("div",null,"ho-dots");L.forEach((x,k)=>el("i",null,(x.t==="s"?"s":"")+(k<=i?" on":""),dots));
  el("p","Step "+(i+1)+" of "+L.length+" · concept first, then each sample problem with its solution.","m");
  await hoItem(m,b,c,it,d,{back:()=>hoLesson(b,c,back,i),all:L});
  const nav=el("div",null,"two");btn("← Back",()=>hoLesson(b,c,back,i-1),"",nav).disabled=!i;btn(i<L.length-1?"Next →":"✓ Finish",()=>i<L.length-1?hoLesson(b,c,back,i+1):hoDone(b,c,d,back),"p",nav);

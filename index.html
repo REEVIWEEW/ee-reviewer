@@ -351,9 +351,53 @@ html:has(.live-fab) .f-toast{bottom:96px}
 .fc-det{border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:8px 12px;background:var(--card)}.fc-det summary{cursor:pointer;list-style:none}.fc-det summary::-webkit-details-marker{display:none}
 .fc-det[open] summary{margin-bottom:6px}
 [data-theme=dark] .fc-trap .fc-t{color:#fdba74}[data-theme=dark] .fc-eq{background:rgba(255,255,255,.04)}
+
+/* v72 My notes */
+.nt-search,.nt-in{width:100%;box-sizing:border-box;margin:6px 0;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.nt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.nt-chips button{margin:0;padding:7px 11px;font-size:13px;flex:0 0 auto}
+.nt-ch{font-weight:700;font-size:13px;color:var(--mut);margin:10px 2px 4px}
+.nt-card{display:flex!important;gap:12px;align-items:center;width:100%;text-align:left;padding:10px!important;margin:6px 0!important}
+.nt-th{flex:0 0 64px;height:64px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+.nt-th img{width:100%;height:100%;object-fit:cover}
+.nt-tx{min-width:0}.nt-tx b{display:block;font-size:15.5px}.nt-tx span{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nt-tl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.nt-mini{margin:0!important;padding:7px 10px!important;font-size:13px!important;width:auto!important;flex:0 0 auto}
+.nt-ta{width:100%;box-sizing:border-box;min-height:220px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:15px/1.55 inherit;resize:vertical}
+.nt-files{display:flex;flex-direction:column;gap:6px}.nt-file{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.nt-file img{width:52px;height:52px;object-fit:cover;border-radius:8px}.nt-file>span:first-child{font-size:26px;width:52px;text-align:center}.nt-file .m{flex:1;min-width:0;overflow-wrap:anywhere}
+.nt-pin{display:flex;align-items:center;gap:8px;margin:10px 2px}
+.nt-text{white-space:pre-wrap;line-height:1.6;font-size:15.5px}
+.nt-pdfbtn{display:block!important;width:100%;text-align:left}.nt-pdfbtn b{display:block}.nt-pdfbtn span{display:block}
+.nt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}.nt-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:zoom-in}
+.nt-zoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;flex-direction:column}
+.nt-zbar{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px}.nt-zbar .f-ic{background:#fff2;color:#fff}
+.nt-zbox{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}.nt-zbox img{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.nt-znav{position:absolute;top:50%;margin:0!important;width:48px!important;height:48px;border-radius:24px!important;background:#fff3!important;color:#fff!important;border:none!important}.nt-znav.l{left:10px}.nt-znav.r{right:10px}
+.nt-pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:8px;margin:0 -4px;background:var(--bg);border-bottom:1px solid var(--line)}
+.nt-pbar button{margin:0!important;width:auto!important;min-width:42px;padding:8px 12px!important}.nt-pg{width:70px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:center}
+.nt-bm{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.nt-bm button{margin:0!important;width:auto!important;padding:7px 10px!important;font-size:13px}
+.nt-bmc{display:inline-flex;align-items:center;gap:2px;border-radius:12px}.nt-bmc.on button:first-child{border-color:var(--acc);color:var(--acc)}
+.nt-bmadd{display:flex;gap:6px;align-items:center;width:100%}.nt-bmadd .nt-in{flex:1;margin:0}
+.nt-pwrap{overflow:auto;border-radius:10px;background:#fff;box-shadow:0 2px 10px #0002;margin:6px 0;touch-action:pan-x pan-y}.nt-pwrap canvas{display:block;margin:0 auto}
+.nt-foot{margin-top:14px}
+
+/* v72 custom colors */
+.pc-prev{display:flex;gap:10px;align-items:stretch;margin:8px 0}.pc-prev .f-card{flex:1;margin:0;color:#fff}.pc-prev .f-card .m{color:#fffc!important;display:block}
+.pc-prow{display:grid;grid-template-rows:repeat(5,1fr);gap:4px;width:34px}.pc-prow i{border-radius:8px;border:1px solid #0001}
+.pc-slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}.pc-slots button{margin:0!important;padding:8px 2px!important;display:flex!important;flex-direction:column;align-items:center;gap:5px;font-size:12px}
+.pc-slots i{width:34px;height:34px;border-radius:50%;border:2px solid #0002;box-shadow:0 1px 3px #0002}.pc-slots button.on{border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.pc-wheel{position:relative;width:260px;height:260px;margin:12px auto;touch-action:none}.pc-wheel canvas{border-radius:50%;box-shadow:0 4px 18px #0003}
+.pc-knob{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #0006,0 2px 6px #0005;pointer-events:none}
+.pc-lrow{display:flex;align-items:center;gap:10px;margin:6px 0}.pc-lrow input{flex:1;-webkit-appearance:none;appearance:none;height:14px;border-radius:7px}
+.pc-lrow input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #0005;box-shadow:0 1px 4px #0004}
+.pc-hrow .nt-in{font-family:var(--mono,monospace)}
+.pc-harm{display:flex;flex-wrap:wrap;gap:6px}.pc-harm button{margin:0!important;width:auto!important;padding:8px 11px!important;font-size:13px}
 </style></head><body><main id="m"></main>
 <script>
-try{const R=document.documentElement;R.dataset.pal=localStorage.getItem("pal")||"warm";R.dataset.style=localStorage.getItem("sty")||"modern";R.style.setProperty("--tz",localStorage.getItem("tz")||"1")}catch(e){}
+window.applyPalC=function(){try{const c=JSON.parse(localStorage.getItem("palc")||"null");let st=document.getElementById("palc-style");if(!c){if(st)st.remove();return}
+ const lum=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b},dark=lum(c.bg)<.45;
+ if(!st){st=document.createElement("style");st.id="palc-style";document.head.appendChild(st)}
+ st.textContent="[data-pal=custom]{--pA:"+c.A+";--pB:"+c.B+";--pC:"+c.C+";--pD:"+c.D+";--pE:"+c.E+";--pbg:"+c.bg+";--pink:"+(dark?"color-mix(in srgb,"+c.A+" 8%,#f5f6f8)":"color-mix(in srgb,"+c.A+" 22%,#15171c)")+";--pmut:"+(dark?"color-mix(in srgb,"+c.A+" 15%,#b9bdc7)":"color-mix(in srgb,"+c.A+" 30%,#6b6f78)")+";--pline:color-mix(in srgb,"+c.A+" 16%,"+c.bg+");--psoft:color-mix(in srgb,"+c.A+" 10%,"+c.bg+")}"+(dark?"[data-pal=custom]:root:not([data-theme=dark]){--card:color-mix(in srgb,"+c.bg+" 86%,#fff)}":"")}catch(e){}};applyPalC();try{const R=document.documentElement;R.dataset.pal=localStorage.getItem("pal")||"warm";R.dataset.style=localStorage.getItem("sty")||"modern";R.style.setProperty("--tz",localStorage.getItem("tz")||"1")}catch(e){}
 const m=document.getElementById("m");
 let S={sub:"MATH 1",data:{}},sample=null,idb=null,stop=false;
 const D=()=>S.data[S.sub]||(S.data[S.sub]={lessons:[],qs:[],sols:[]});
@@ -362,7 +406,7 @@ function save(){if(!idb)return;try{idb.transaction("k","readwrite").objectStore(
 function load(){return new Promise(r=>{if(!idb)return r();const q=idb.transaction("k").objectStore("k").get("data");q.onsuccess=()=>{S.data=q.result||{};r()};q.onerror=()=>r()})}
 function el(t,txt,cls,par){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;(par||m).appendChild(e);return e}
 const btn=(t,f,c,p)=>{const b=el("button",t,c,p);b.onclick=f;return b};
-const APPV=61,FREE=true;let BACK=null;window.goBack=()=>{if(!BACK)return false;BACK();return true};
+const APPV=62;let FREE=true;try{if(localStorage.getItem("freeAll")==="1")FREE=true}catch(e){}let BACK=null;window.goBack=()=>{if(!BACK)return false;BACK();return true};
 let audio=null,sayId=0,seq=null;const wavs={};
 const sentences=t=>t.split(/(?<=[.!?])\s+|\n+/).filter(x=>x.trim());
 const finished=()=>window.onDone&&window.onDone();
@@ -423,7 +467,7 @@ const themeNow=()=>{try{return localStorage.getItem("theme")||"auto"}catch(e){re
 function applyTheme(t){try{localStorage.setItem("theme",t)}catch(e){}document.documentElement.dataset.theme=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light"}
 function themeBtn(par){const b=btn(THN[themeNow()],()=>{const n=THEMES[(THEMES.indexOf(themeNow())+1)%3];applyTheme(n);b.textContent=THN[n]},"themebtn",par);return b}
 function openBook(p,n){PFX=p;LAB=p==="m"?"MATH":"ESAS";MN=n;M9=null;m9()}
-function math(){page("📐 Mathematics",intro);m.className="menu";btn("🎯 MATH Mock Board · 100 items",()=>mockMenu("m"),"p");btn("📈 My MATH progress",()=>mbDash("m"),"wide");for(let i=1;i<=10;i++)btn("MATH "+i+(i<10?" ⭐ ready":" (coming soon)"),i<10?()=>{PFX="m";LAB="MATH";MN=i;M9=null;m9()}:()=>{})}
+function math(){page("📐 Mathematics",intro);m.className="menu";btn("🎯 MATH Mock Board · 100 items",()=>mockMenu("m"),"p");btn("📈 My MATH progress",()=>mbDash("m"),"wide");for(let i=1;i<=10;i++)btn("MATH "+i+(i<10?" ⭐ ready":" (coming soon)"),i<10?()=>{PFX="m";LAB="MATH";MN=i;M9=null;m9()}:()=>window.comingSoon&&comingSoon("m10"))}
 function esas(){page("🧪 Engineering allied subjects",intro);m.className="menu";el("p","Handbook, test and solution pictures from your workbooks, plus formula cards.","m");btn("🎯 ESAS Mock Board · 100 items",()=>mockMenu("e"),"p");btn("📈 My ESAS progress",()=>mbDash("e"),"wide");for(let i=1;i<=9;i++)btn("ESAS "+i+" · "+ETITLES[i]+" ⭐ ready",()=>{PFX="e";LAB="ESAS";MN=i;M9=null;m9()});btn("More ESAS books (coming soon)",()=>{})}
 const ETITLES=["","Engineering Economics","Engineering Mechanics 1 (Statics)","Engineering Mechanics 2 (Dynamics)","Engineering Physics 1","Engineering Physics 2","Chemistry, Computer and PEC","Strength of Materials","Fluid Mechanics","Thermodynamics"];
 const MAPM={2:[0,0,0,2,3,4],3:[0,1,2,3,3,4],4:[1,1,2,3],5:[1,2,3,3],6:[1,3,4,5,7]};
@@ -493,7 +537,7 @@ btn("📚 All problems for this topic",()=>bookList(t.name,A,()=>topicCards(i)),
 btn("🎯 Practice problem",()=>practiceGen({topic:t.name,card:raw},()=>topicCards(i)),"",bar)});
 if(i>0)btn("← Previous topic",()=>topicCards(i-1),"",wrap);if(i<all.length-1)btn("Next topic: "+all[i+1].name+" →",()=>topicCards(i+1),"p",wrap);btn("☰ All topics",sheet,"",wrap);
 wrap.querySelectorAll(".fx").forEach(e=>{const w=e.clientWidth,x=e.scrollWidth;if(w&&x>w)e.style.fontSize=Math.max(.78,w/x)+"em"})}
-async function m9(){try{localStorage.setItem("lastbk",PFX+"|"+MN)}catch(e){}page(LAB+" "+MN,PFX==="e"?esas:math);m.className="menu";const p=el("p","Loading…","m");try{M9=M9||await get(PFX+MN+"/index.json")}catch(e){p.textContent="Could not load this subject. Check your connection and try again.";return}if(shs()[+MN])btn("🧩 Study mode: mix all topics (solve, write, formulas)",studyHome,"p");if(shs()[+MN])btn("📌 Formula index cards (all topics)",sheet,"p");btn("🧭 Pretest: what do I already know? (then post-test)",()=>mbBookMenu(PFX+MN),"p");
+async function m9(){try{localStorage.setItem("lastbk",PFX+"|"+MN)}catch(e){}page(LAB+" "+MN,PFX==="e"?esas:math);m.className="menu";const p=el("p","Loading…","m");try{M9=M9||await get(PFX+MN+"/index.json")}catch(e){p.textContent="Could not load this subject. Check your connection and try again.";return}if(shs()[+MN])btn("🧩 Study mode: mix all topics (solve, write, formulas)",studyHome,"p");if(shs()[+MN])btn("📌 Formula index cards (all topics)",sheet,"p");btn("🧭 Pretest: what do I already know? (then post-test)",()=>mbBookMenu(PFX+MN),"p");if(window.notesHome){const nb=btn("📒 My notes for "+LAB+" "+MN+": photos, PDFs, how-to",()=>notesHome({sub:PFX+MN,back:m9}),"wide");window.notesCount&&notesCount(PFX+MN).then(k=>{if(k)nb.textContent="📒 My notes for "+LAB+" "+MN+" ("+k+")"})}
 p.textContent=(PFX==="e"?ETITLES:TITLES)[MN]+". Pick a topic.";
 btn("🎲 Mixed test (20 questions)",async()=>{p.textContent="Preparing the mixed test…";scrollTo(0,0);try{const all=(await Promise.all(M9.map((_,i)=>chap(i)))).flatMap(c=>c.qs);m9quiz(all.sort(()=>Math.random()-.5).slice(0,20),0,0,m9)}catch(e){p.textContent="Could not load. Try again."}},"p");
 M9.forEach((c,i)=>btn((i+1)+". "+c.name+" ("+c.n+")",async()=>{p.textContent="Loading topic…";scrollTo(0,0);try{m9topic(await chap(i))}catch(e){p.textContent="Could not load. Try again."}}))}

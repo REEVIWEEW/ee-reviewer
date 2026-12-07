@@ -39,7 +39,7 @@ function greet(){page("");m.querySelector("h2").remove();BACK=null;const d=new D
  const door=(cls,ic,chip,t,sub,f)=>{const b=btn("",f,"h-door "+cls,D);el("span",chip,"h-chip",b);el("span",ic,"h-ic",b);el("b",t,null,b);el("span",sub,null,b);return b};
  door("d-math","📐","MATH 1–9","Mathematics","Algebra to data analysis · "+R.m+"% ready",math);
  door("d-esas","🧪","ESAS 1–9","ESAS","Economics, mechanics, physics, fluids, thermo · "+R.e+"% ready",esas);
- door("d-ee soon","⚡","Coming soon","Electrical Engineering","Circuits, machines, power systems",()=>fToast("⚡ Electrical Engineering is coming in a future update."));
+ door("d-ee soon","⚡","Coming soon","Electrical Engineering","Circuits, machines, power systems",()=>comingSoon("ee"));
  const rv=FJ("rv",[]).length;door("d-feat","✨","Tools & exams","Features","Weekly exams, today's focus, mock boards, study hub"+(rv?" · "+rv+" to fix":""),featuresHome)}
 /* ---------- home: one goal, one focus ---------- */
 function featuresHome(){page("✨ Features",greet);const d=new Date(),h=d.getHours();
@@ -65,7 +65,7 @@ function featuresHome(){page("✨ Features",greet);const d=new Date(),h=d.getHou
  const rv=FJ("rv",[]).length;if(rv)RS.push(["🔁 Fix my mistakes ("+rv+")","Redo questions you missed until they stick",()=>fixMistakes()]);
  if(RS.length){el("div","Continue","f-sec");const g=el("div",null,"f-grid");RS.forEach(([t,s,f])=>{const b=btn("",f,"w",g);el("b",t,null,b);el("span",s,null,b)})}
  {const n=FJ("gq",[]).length;const b=btn("",guessHome,"w",el("div",null,"f-grid"));el("b","🧠 Learn again · my confidence",null,b);const cs=confStats();el("span",(cs[0]+cs[1]+cs[2]?"✅ "+cs[0]+" · 🤔 "+cs[1]+" · 📚 "+cs[2]+(n?" · "+n+" to learn again":""):n?n+" questions to learn again":"Your ✅ know it / 🤔 not sure / 📚 still learning stats"),null,b)}{const n=qsList().filter(v=>!v.done).length;const b=btn("",recentHome,"w",el("div",null,"f-grid"));el("b","🕘 Recent and saved sessions",null,b);el("span",n?n+" in progress: tap to continue or start over":"Continue, redo or reset anything you opened",null,b)}el("div","Exams","f-sec");const g0=el("div",null,"f-grid");[["🗓 Weekly exams","Coach tables: MATH #1–#3, ESAS #3",()=>weeklyHome()],["🎯 Mock board","100 items, timed",()=>{page("🎯 Mock board",featuresHome);btn("📐 MATH mock board",()=>mockMenu("m"),"p");btn("🧪 ESAS mock board",()=>mockMenu("e"),"p")}]].forEach(([t,s,f])=>{const b=btn("",f,"",g0);el("b",t,null,b);el("span",s,null,b)});el("div","Study","f-sec");const g1=el("div",null,"f-grid");
- [["🧮 Calculator techniques","Canon F-789SGA steps by topic",()=>window.calcHome&&calcHome()],["⏱ Study timer","Countdown, stopwatch, daily goal",()=>window.studyTimer&&studyTimer()],["🎓 Study hub","Recall, Feynman, games",()=>hubHome()],["🗂 Flashcards","Photo cards + AI",()=>window.cardsHome&&cardsHome()],["📴 Formulas","Offline library",()=>formulaLibHome()],["🎯 Exam goal","Date and daily target",setExam]].forEach(([t,s,f])=>{const b=btn("",f,"",g1);el("b",t,null,b);el("span",s,null,b)});
+ [["📒 My notes","Your own tutorials, photos and whole PDFs, filed by chapter",()=>window.notesHome&&notesHome({back:featuresHome})],["🧮 Calculator techniques","Canon F-789SGA steps by topic",()=>window.calcHome&&calcHome()],["⏱ Study timer","Countdown, stopwatch, daily goal",()=>window.studyTimer&&studyTimer()],["🎓 Study hub","Recall, Feynman, games",()=>hubHome()],["🗂 Flashcards","Photo cards + AI",()=>window.cardsHome&&cardsHome()],["📴 Formulas","Offline library",()=>formulaLibHome()],["🎯 Exam goal","Date and daily target",setExam]].forEach(([t,s,f])=>{const b=btn("",f,"",g1);el("b",t,null,b);el("span",s,null,b)});
  el("div","Tools","f-sec");const g2=el("div",null,"f-grid");
  [["📈 Progress","Scores and weak spots",()=>mbDash("all")],["📝 Paper","Write with your pen",()=>penPad(null,()=>featuresHome())],["✍️ My solutions","Photo and paper bank",()=>solBank()],["⚙️ Settings","Theme, voice, admin",intro]].forEach(([t,s,f])=>{const b=btn("",f,"",g2);el("b",t,null,b);el("span",s,null,b)})}
 function setExam(){page("Board exam goal",greet);el("p","Set your exam date and a daily target. The home screen counts down and tracks it.","m");
@@ -73,7 +73,7 @@ function setExam(){page("Board exam goal",greet);el("p","Set your exam date and 
  btn("Save",()=>{if(d.value)ls.set("exdate",d.value);else ls.del("exdate");ls.set("dgoal",String(Math.max(5,Math.min(200,+g.value||20))));greet()},"p")}
 function intro(){page("⚙️ Settings and more",greet);m.className="menu";btn("📐 Mathematics",math);btn("🧪 ESAS",esas);btn("🎓 Study hub",()=>hubHome());btn("🗂 My flashcards",()=>window.cardsHome&&cardsHome());btn("📈 My progress",()=>mbDash("all"));btn("📝 Virtual paper",()=>penPad(null,()=>intro()));btn("✍️ My solution bank",()=>solBank());btn("📴 Offline formula library",()=>formulaLibHome());btn("🎯 Board exam goal and daily target",setExam);btn("🗓 Weekly exams (coach tables)",()=>weeklyHome());
  btn("🎨 Style and colors",palPage);const v=btn("",()=>{ls.set("coachv",ls.get("coachv")==="1"?"0":"1");intro()});v.textContent=(ls.get("coachv")==="1"?"🔊":"🔈")+" Coach voice after each answer: "+(ls.get("coachv")==="1"?"on":"off");
- btn("📦 Install an update (2-digit code)",updGate);btn("📋 What's in this version",featList);btn("⚡ Electrical engineering (coming soon)",()=>{});btn("🔒 Admin",admin);
+ btn("📦 Install an update (2-digit code)",updGate);btn("📋 What's in this version",featList);btn("⚡ Electrical engineering (coming soon)",()=>comingSoon("ee"));btn("🔒 Admin",admin);
  if(!idb)el("p","This browser can't save your work. It will be lost when you close the page.","m");
  if(FREE)el("p","🎁 Free edition: full access, no password needed.","m");else{const l=lockLeft();el("p","Unlocked until "+new Date(Date.now()+l).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+".","m");btn("🔒 Lock the app now",()=>{if(confirm("Lock the app now? You will need the admin password to open it."))doLock()})}
  el("p","Version "+APPV+(FREE?" Free":"")+(updV()?" · update "+updV():""),"m")}
@@ -171,16 +171,57 @@ function updPanel(only){const c=el("div",null,"card");el("b","📦 Updates",null
 function mySolMini(k,redo,open,par){const P=par||m,box=el("div",null,null,P);const b=btn("✍️ My solution: paper or photo",()=>{if(box.firstChild){box.textContent="";return}mySol(k,box,()=>{window.__paperOpen=1;redo()})},"f-mine",P);P.insertBefore(b,box);window.__paperOpen=0;if(open)b.onclick()}
 
 /* load add-ons */
-["weekly.js","handout.js","practice.js","timer.js","pensig.js","coach.js"].forEach(f=>{const x=document.createElement("script");x.src=f;document.head.appendChild(x)})
+["weekly.js","handout.js","practice.js","timer.js","pensig.js","coach.js","notes.js"].forEach(f=>{const x=document.createElement("script");x.src=f;document.head.appendChild(x)})
 
 /* color schemes */
 const PALS=[["warm","Chill Warm","Default · terracotta, honey, sage"],["classic","Classic","The original red, orange and blue"],["sky","Sky","Light, airy blues"],["mint","Mint","Fresh mint green"],["steel","Steel","Calm slate and navy"],["volt","Volt","Graphite with electric yellow"],["blossom","Blossom","Soft pink and peach"],["lavender","Lavender","Lilac with a peach touch"]];
 const UISTY=[["modern","Modern","Clean, soft shadows",""],["blueprint","Blueprint","Engineering grid, sharp lines",""],["bold","Bold","Thick outlines, punchy",""],["glass","Glass","Frosted, airy layers",""],["sakura","Sakura","Pink, round and bubbly","♀"],["matcha","Matcha","Calm green, paper feel","♀"],["sunny","Sunny","Bright yellow, playful","♀"],["journal","Journal","Elegant serif, lilac notebook","♀"]];
+
+/* v72 My own colors: a color wheel for every color of the theme */
+const PALC_DEF={A:"#c2683f",B:"#e0a44a",C:"#d4766a",D:"#5f8f7b",E:"#9a7356",bg:"#f6f1ea"};
+function palC(){try{return Object.assign({},PALC_DEF,JSON.parse(localStorage.getItem("palc")||"{}"))}catch(e){return Object.assign({},PALC_DEF)}}
+const hx2hsl=h=>{const n=parseInt(h.slice(1),16);let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let hh=0,ss=0;if(mx!==mn){const d=mx-mn;ss=l>.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60}return[hh,ss,l]};
+const hsl2hx=(h,s_,l)=>{h=((h%360)+360)%360;const k=n=>(n+h/30)%12,a=s_*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(Math.max(0,Math.min(1,x))*255).toString(16).padStart(2,"0")).join("")};
+function palCustom(){const R=document.documentElement;page("🎨 My own colors",palPage);let c=palC(),slot="A";
+ const save=()=>{localStorage.setItem("palc",JSON.stringify(c));ls.set("pal","custom");R.dataset.pal="custom";window.applyPalC&&applyPalC()};save();
+ if(R.dataset.style&&UISTY.find(x=>x[0]===R.dataset.style)[3])el("p","Your current style uses its own colors. Switch the style to Modern, Blueprint, Bold or Glass to see these colors everywhere.","c");
+ el("p","Tap a color below, then pick it on the wheel. The whole app changes as you go.","m");
+ const prev=el("div",null,"pc-prev");const pv=el("div",null,"f-card f-main",prev);el("b","Preview",null,pv);el("span","Main color card","m",pv);const pr=el("div",null,"pc-prow",prev);["A","B","C","D","E"].forEach(k=>el("i",null,null,pr).style.background="var(--p"+k+")");
+ const SL=[["A","Main"],["B","Accent"],["C","Highlight"],["D","Calm"],["E","Extra"],["bg","Background"]];
+ const sr=el("div",null,"pc-slots");const paintSlots=()=>{sr.textContent="";SL.forEach(([k,n])=>{const b=btn("",()=>{slot=k;paintSlots();syncWheel()},slot===k?"on":"",sr);const d=el("i",null,null,b);d.style.background=c[k];el("span",n,null,b)})};
+ const wr=el("div",null,"pc-wheel");const cv=el("canvas",null,null,wr);const S=260;cv.width=cv.height=S*2;cv.style.width=cv.style.height=S+"px";const knob=el("div",null,"pc-knob",wr);
+ const ctx=cv.getContext("2d");let L=.5;
+ const drawWheel=()=>{const img=ctx.createImageData(S*2,S*2),r0=S;for(let y=0;y<S*2;y++)for(let x=0;x<S*2;x++){const dx=x-r0,dy=y-r0,d=Math.hypot(dx,dy);const i=(y*S*2+x)*4;if(d>r0){img.data[i+3]=0;continue}
+   const h=Math.atan2(dy,dx)*180/Math.PI,sat=d/r0;const hx=hsl2hx(h,sat,L);img.data[i]=parseInt(hx.slice(1,3),16);img.data[i+1]=parseInt(hx.slice(3,5),16);img.data[i+2]=parseInt(hx.slice(5,7),16);img.data[i+3]=255}ctx.putImageData(img,0,0)};
+ const lr=el("div",null,"pc-lrow");el("span","Dark",null,lr);const ls_=el("input",null,null,lr);ls_.type="range";ls_.min=5;ls_.max=95;el("span","Light",null,lr);
+ const hrow=el("div",null,"pc-hrow");const hxi=el("input",null,"nt-in",hrow);hxi.placeholder="#hex color";hxi.maxLength=7;
+ const setColor=h=>{c[slot]=h;save();paintSlots();hxi.value=h};
+ const placeKnob=(h,sat)=>{const a=h*Math.PI/180;knob.style.left=(S/2+Math.cos(a)*sat*S/2)+"px";knob.style.top=(S/2+Math.sin(a)*sat*S/2)+"px";knob.style.background=c[slot]};
+ const syncWheel=()=>{const[h,sa,l]=hx2hsl(c[slot]);L=l;ls_.value=Math.round(l*100);drawWheel();placeKnob(h,sa);hxi.value=c[slot];ls_.style.background="linear-gradient(90deg,"+hsl2hx(h,sa,.05)+","+hsl2hx(h,sa,.5)+","+hsl2hx(h,sa,.95)+")"};
+ const pick=e=>{const r=cv.getBoundingClientRect(),dx=e.clientX-r.left-S/2,dy=e.clientY-r.top-S/2;const d=Math.min(1,Math.hypot(dx,dy)/(S/2)),h=Math.atan2(dy,dx)*180/Math.PI;setColor(hsl2hx(h,d,L));placeKnob(h,d);ls_.style.background="linear-gradient(90deg,"+hsl2hx(h,d,.05)+","+hsl2hx(h,d,.5)+","+hsl2hx(h,d,.95)+")"};
+ let down=false;wr.onpointerdown=e=>{down=true;wr.setPointerCapture(e.pointerId);pick(e)};wr.onpointermove=e=>{if(down)pick(e)};wr.onpointerup=()=>down=false;
+ ls_.oninput=()=>{L=ls_.value/100;const[h,sa]=hx2hsl(c[slot]);setColor(hsl2hx(h,sa,L));drawWheel();placeKnob(h,sa)};
+ hxi.onchange=()=>{let v=hxi.value.trim();if(!v.startsWith("#"))v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){setColor(v.toLowerCase());syncWheel()}else hxi.value=c[slot]};
+ el("div","Quick ideas from your main color","f-sec");const hg=el("div",null,"chips pc-harm");
+ const build=fn=>{const[h,sa,l]=hx2hsl(c.A);fn(h,Math.max(.35,sa),Math.min(.6,Math.max(.35,l)));save();paintSlots();syncWheel()};
+ [["Matching (analogous)",(h,s_,l)=>{c.B=hsl2hx(h+30,s_,l+.08);c.C=hsl2hx(h-30,s_,l);c.D=hsl2hx(h+150,s_*.6,l-.05);c.E=hsl2hx(h+60,s_*.8,l);c.bg=hsl2hx(h,.35,.96)}],
+  ["Opposites (complementary)",(h,s_,l)=>{c.B=hsl2hx(h+180,s_,l+.05);c.C=hsl2hx(h+20,s_,l);c.D=hsl2hx(h+200,s_*.7,l-.08);c.E=hsl2hx(h+160,s_*.8,l);c.bg=hsl2hx(h,.3,.96)}],
+  ["Three-way (triadic)",(h,s_,l)=>{c.B=hsl2hx(h+120,s_,l+.05);c.C=hsl2hx(h+240,s_,l);c.D=hsl2hx(h+150,s_*.6,l-.05);c.E=hsl2hx(h+60,s_*.8,l);c.bg=hsl2hx(h,.25,.97)}],
+  ["Soft pastel",(h,s_,l)=>{c.A=hsl2hx(h,s_*.7,.6);c.B=hsl2hx(h+40,.7,.75);c.C=hsl2hx(h-40,.6,.72);c.D=hsl2hx(h+160,.4,.62);c.E=hsl2hx(h+80,.5,.7);c.bg=hsl2hx(h,.5,.97)}],
+  ["Bold and bright",(h,s_,l)=>{c.A=hsl2hx(h,.85,.48);c.B=hsl2hx(h+45,.9,.52);c.C=hsl2hx(h-45,.85,.5);c.D=hsl2hx(h+170,.7,.4);c.E=hsl2hx(h+90,.8,.45);c.bg=hsl2hx(h,.2,.97)}],
+  ["One color (mono)",(h,s_,l)=>{c.B=hsl2hx(h,s_,l+.15);c.C=hsl2hx(h,s_,l-.12);c.D=hsl2hx(h,s_*.5,l-.05);c.E=hsl2hx(h,s_*.7,l+.25);c.bg=hsl2hx(h,.3,.97)}],
+  ["Dark background",(h,s_,l)=>{c.A=hsl2hx(h,s_,.62);c.B=hsl2hx(h+40,.75,.62);c.C=hsl2hx(h-40,.7,.65);c.D=hsl2hx(h+160,.5,.58);c.E=hsl2hx(h+80,.6,.62);c.bg=hsl2hx(h,.25,.1)}]
+ ].forEach(([n,fn])=>btn(n,()=>build(fn),"",hg));
+ btn("🎲 Surprise me",()=>{c.A=hsl2hx(Math.random()*360,.55+Math.random()*.3,.45);build((h,s_,l)=>{c.B=hsl2hx(h+35,s_,l+.08);c.C=hsl2hx(h-35,s_,l);c.D=hsl2hx(h+165,s_*.6,l-.05);c.E=hsl2hx(h+70,s_*.8,l);c.bg=hsl2hx(h,.3,.96)})},"",hg);
+ const fr=el("div",null,"two");btn("↺ Start from Chill Warm",()=>{c=Object.assign({},PALC_DEF);save();paintSlots();syncWheel()},"",fr);btn("✓ Done",palPage,"p",fr);
+ paintSlots();syncWheel()}
+window.palCustom=palCustom;
 function palPage(){page("🎨 Style and colors",greet);const R=document.documentElement,cs=ls.get("sty")||"modern";
  el("div","Style","f-sec");el("p","Changes the fonts, shapes, borders and background. Sakura, Matcha, Sunny and Journal come with their own colors.","m");const g=el("div",null,"sty-grid");
  UISTY.forEach(([id,n,d,w])=>{const c=el("div",null,"sty"+(id===cs?" on":""),g);c.dataset.style=id;if(w)c.dataset.palOwn=1;c.onclick=()=>{ls.set("sty",id);R.dataset.style=id;palPage()};el("div",n,"mini",c);const r=el("div",null,"mrow",c);for(let k=0;k<3;k++)el("i",null,null,r);el("b",(id===cs?"✓ ":"")+n,null,c);el("span",d,null,c)});
  const own=UISTY.find(x=>x[0]===cs)[3];el("div","Colors","f-sec");if(own)el("p","This style has its own colors. Pick Modern, Blueprint, Bold or Glass to use the color schemes below.","m");
  const cur=ls.get("pal")||"warm",pg=el("div",null,"pal-grid");if(own)pg.style.opacity=".45";
+ {const pc=palC();const b=btn("",()=>palCustom(),cur==="custom"?"on":"",pg);b.dataset.pal="custom";const sw=el("div",null,"pal-sw",b);["A","B","C","D"].forEach(k=>{el("i",null,null,sw).style.background=pc[k]});b.style.background=pc.bg;el("b",(cur==="custom"?"✓ ":"")+"🎨 My own colors",null,b);el("span","Pick any colors with a color wheel",null,b)}
  PALS.forEach(([id,n,d])=>{const b=btn("",()=>{ls.set("pal",id);R.dataset.pal=id;palPage()},id===cur?"on":"",pg);b.dataset.pal=id;const sw=el("div",null,"pal-sw",b);for(let k=0;k<4;k++)el("i",null,null,sw);el("b",(id===cur?"✓ ":"")+n,null,b);el("span",d,null,b)});
  el("div","Text size","f-sec");const tz=el("div",null,"two");tz.style.gridTemplateColumns="1fr 1fr 1fr";[["0.9","Small"],["1","Normal"],["1.1","Large"]].forEach(([v,n])=>btn(n,()=>{ls.set("tz",v);R.style.setProperty("--tz",v);palPage()},(ls.get("tz")||"1")===v?"p":"",tz));
  btn(R.dataset.theme==="dark"?"☀️ Switch to light mode":"🌙 Switch to dark mode",()=>{applyTheme(R.dataset.theme==="dark"?"light":"dark");palPage()});btn("🏠 Done",greet,"p")}
@@ -240,11 +281,29 @@ window.addGuess=addGuess;
 
 /* ---------- update-only access: a 2-digit code, separate from the admin password ---------- */
 const UPD_H="51";const uh=t=>{let h=7;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))%97;return String(h)};
-function updGate(){page("📦 Install an update",intro);el("p","Type the 2-digit update code. This only lets you install update files; it does not open Admin.","m");const i=el("input");i.type="password";i.inputMode="numeric";i.maxLength=2;i.placeholder="Code";i.style.fontSize="24px";i.style.letterSpacing=".4em";i.style.textAlign="center";const msg=el("p","","m");
- const go=()=>{if(uh(i.value.trim())===UPD_H&&i.value.trim().length===2){page("📦 Install an update",intro);updPanel(true)}else{msg.textContent="Wrong code.";i.value=""}};i.oninput=()=>{if(i.value.length===2)go()};btn("Open",go,"p")}
+function updGate(){page("📦 Install an update",intro);
+ const F=FJ("ug_fail",{n:0,u:0}),wait=F.u-Date.now();
+ if(wait>0){el("p","Too many wrong tries. Try again in "+Math.ceil(wait/60000)+" minute"+(wait>60000?"s":"")+".","c");btn("🏠 Home",greet,"p");return}
+ el("p","Type the 2-digit update code. It lets you install update files and turns this app into the Free edition (no time lock). It does not open Admin.","m");const i=el("input");i.type="password";i.inputMode="numeric";i.maxLength=2;i.placeholder="Code";i.style.fontSize="24px";i.style.letterSpacing=".4em";i.style.textAlign="center";const msg=el("p","","m");
+ const go=()=>{const v=i.value.trim();if(v.length===2&&uh(v)===UPD_H){FS("ug_fail",{n:0,u:0});const was=FREE;try{localStorage.setItem("freeAll","1")}catch(e){}FREE=true;try{doUnlock(30)}catch(e){}
+   page("📦 Install an update",intro);if(!was)el("p","🎉 This app is now the Free edition: no time lock, for good.","c");updPanel(true)}
+  else{const G=FJ("ug_fail",{n:0,u:0});G.n=(G.n||0)+1;if(G.n>=5){G.u=Date.now()+15*60000;G.n=0;FS("ug_fail",G);updGate();return}FS("ug_fail",G);msg.textContent="Wrong code. "+(5-G.n)+" tr"+(5-G.n===1?"y":"ies")+" left before a 15-minute wait.";i.value=""}};
+ i.oninput=()=>{if(i.value.length===2)go()};btn("Open",go,"p")}
+
+/* v72 coming soon: what is planned */
+function comingSoon(what){page(what==="m10"?"📐 MATH 10 · coming soon":"⚡ Electrical Engineering · coming soon",what==="m10"?math:greet);
+ const c=el("div",null,"f-card f-main");el("b",what==="m10"?"MATH 10 is on the way":"EE subjects are on the way",null,c);el("p",what==="m10"?"The next math book will come as an update.":"Circuits, machines, power systems and more will come as updates.",null,c);
+ el("div","Planned for future updates","f-sec");
+ [["📚","Whole books in the app","Full PDFs of the next books, with every chapter, handout and problem ready to study."],
+  ["🤖","Give a PDF, get a finished book","Send a book PDF to Claude and it builds the lessons, problems, answer keys, solutions and Formula coach cards, arranged like MATH 1–9."],
+  ["🗂","Automatic sorting of a PDF","Open a PDF and the app splits it into topics, sample problems and solutions by itself, where the pages allow it."],
+  ["🎯","Same tools as MATH 1–9","Hints, worked solutions, Learn again, calculator techniques, mock boards and progress tracking."]].forEach(([i,t,d])=>{const r=el("div",null,"f-card");el("b",i+" "+t,null,r);el("p",d,"m",r)});
+ el("p","Not available yet. For now, you can keep your own book PDFs and notes in 📒 My notes, filed by subject.","m");
+ btn("📒 Open My notes",()=>window.notesHome&&notesHome({back:()=>comingSoon(what)}),"p")}
+window.comingSoon=comingSoon;
 /* ---------- feature list ---------- */
 const FEATURES=[["📚 Content","MATH 1–9 and ESAS 1–9 workbooks: 3,920 board problems, every answer key checked against its worked solution","Coach G original solutions plus workbook solutions","Handout first: 309 handout pages cut into phone cards, 530 sample problems with worked solutions","Formula index cards, offline formula library, easy/medium/hard topic examples"],
- ["🎯 Formula coach","Every MATH problem is matched to its exact problem type, offline: the concept, when to use it (conditions), the formula set up for that case, a watch-out, a small example, other ways to solve it","🧮 Canon F-789SGA calculator techniques for each type, with exact keys, plus a key guide","Shown in the hint, the solution and Learn again; AI answers start from it too"],["✏️ Practice","Try-first answers: hint, one more try, then the solution","After every question: ✅ I know it / 🤔 Not sure / 📚 Still learning. Your answers build confidence stats, and the unsure ones go to Learn again with the concept to review","Fix my mistakes, Guessed topics, Today's focus drill","Practice problem maker (AI): easier / same / harder, with a step-by-step \"How to solve it\"","Auto-save with Continue, Start over, Previous and Recent"],
+ ["🎨 My own colors","A color wheel for every theme color (main, accents, background), quick color ideas, live preview"],["📦 Update code 12","Installing updates with code 12 also makes the app Free for good; 5 wrong tries lock the code for 15 minutes"],["📒 My notes (your own index)","Write your own how-to-solve notes with a ready template; math in $…$ shows as formulas","Add photos from the camera or gallery (shrunk to save space) and whole PDFs, e.g. a book","Filed by subject and chapter, with search and pins; open from Features, the Study hub, each subject page and each handout lesson","PDF reader with page jump, zoom, swipe, bookmarks and resume where you left off"],["🎯 Formula coach","Every MATH problem is matched to its exact problem type, offline: the concept, when to use it (conditions), the formula set up for that case, a watch-out, a small example, other ways to solve it","🧮 Canon F-789SGA calculator techniques for each type, with exact keys, plus a key guide","Shown in the hint, the solution and Learn again; AI answers start from it too"],["✏️ Practice","Try-first answers: hint, one more try, then the solution","After every question: ✅ I know it / 🤔 Not sure / 📚 Still learning. Your answers build confidence stats, and the unsure ones go to Learn again with the concept to review","Fix my mistakes, Guessed topics, Today's focus drill","Practice problem maker (AI): easier / same / harder, with a step-by-step \"How to solve it\"","Auto-save with Continue, Start over, Previous and Recent"],
  ["🎯 Exams","Weekly exams built from your coaches' tables (MATH #1–#3, ESAS #3) plus your own tables","100-item timed mock boards, pretests and post-tests","Flag and \"Not sure\" marks, review by wrong / skipped / unsure","Progress dashboard and readiness vs the 70% passing mark"],
  ["🤖 AI tutor","Chat and Talk live, topic-focused tutorials with examples, Bisaya option","Gemini (several keys, auto switch), Claude, OpenAI, OpenRouter","Gemini team: a checker re-solves each lesson and a helper adds tips","Read aloud: one continuous explanation with math said in words; speed presets"],
  ["📝 Writing","Virtual paper with pen and palm detection, colors and color wheel","Rub or stroke eraser, undo/redo, pen double-tap or squeeze switches pen and eraser","Choices and the tutor beside the paper; Next / Prev between questions","My solutions bank with photos"],
