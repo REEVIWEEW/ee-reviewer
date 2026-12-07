@@ -330,6 +330,27 @@ html:has(.live-fab) .f-toast{bottom:96px}
 .f-cbar i.k{background:#3fae6a}.f-cbar i.u{background:#e8a92c}.f-cbar i.l{background:#5b85e0}
 /* v70 no focus color on choices from pen signals */
 .f-abcd button:focus,.abcd button:focus{outline:none!important;box-shadow:none}
+
+/* v71 Formula coach */
+.fc-box{margin:8px 0;padding:12px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.fc-hd{margin-bottom:6px}.fc-k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.fc-name{font-size:18px;font-weight:800;line-height:1.25;margin-top:2px}
+.fc-concept{font-size:15px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--soft);margin:6px 0}
+.fc-sec{margin-top:10px}.fc-sec>b{display:block;font-size:13px;margin-bottom:4px}
+.fc-t{font-size:14.5px;line-height:1.55}
+.fc-eq{overflow-x:auto;padding:6px 8px;margin:4px 0;border-left:3px solid var(--acc);background:rgba(0,0,0,.025);border-radius:0 8px 8px 0}
+.fc-trap .fc-t{color:#9a3412}.fc-when .fc-t{color:inherit}
+.fc-more{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.fc-more button{flex:1 1 auto;margin:0;font-size:13.5px;padding:9px 10px}
+.fc-more button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fc-ex,.fc-alt,.fc-calc{padding:10px 12px;border-radius:12px;background:var(--soft);margin-top:8px}
+.fc-li{margin:4px 0;font-size:14.5px;line-height:1.5}
+.fc-cal{margin:4px 0 6px 18px;padding:0;font-size:14.5px;line-height:1.9}
+.fc-cal kbd{display:inline-block;min-width:22px;padding:1px 7px;margin:0 2px;border-radius:6px;border:1px solid #9aa3ad;border-bottom-width:3px;background:#fff;color:#1d2430;font:700 12.5px/1.6 var(--mono,monospace);text-align:center}
+.fc-note{font-size:12px!important}
+.fc-m .katex{font-size:1.02em}
+.fc-det{border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:8px 12px;background:var(--card)}.fc-det summary{cursor:pointer;list-style:none}.fc-det summary::-webkit-details-marker{display:none}
+.fc-det[open] summary{margin-bottom:6px}
+[data-theme=dark] .fc-trap .fc-t{color:#fdba74}[data-theme=dark] .fc-eq{background:rgba(255,255,255,.04)}
 </style></head><body><main id="m"></main>
 <script>
 try{const R=document.documentElement;R.dataset.pal=localStorage.getItem("pal")||"warm";R.dataset.style=localStorage.getItem("sty")||"modern";R.style.setProperty("--tz",localStorage.getItem("tz")||"1")}catch(e){}
